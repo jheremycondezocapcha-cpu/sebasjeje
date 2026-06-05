@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acceso del sistema</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:#00ff55;
+    font-family:Consolas, monospace;
+    overflow:hidden;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+.container{
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    text-shadow:0 0 15px #00ff55;
+}
+
+#terminal{
+    margin-top:20px;
+    height:70vh;
+    overflow:auto;
+    border:1px solid #00ff55;
+    padding:15px;
+    box-shadow:0 0 20px #00ff55;
+}
+
+.progressBox{
+    margin-top:15px;
+    border:1px solid #00ff55;
+    height:25px;
+}
+
+.progress{
+    width:0%;
+    height:100%;
+    background:#00ff55;
+    box-shadow:0 0 20px #00ff55;
+}
+
+.final{
+    text-align:center;
+    font-size:30px;
+    display:none;
+}
+#fotoFinal{
+    width:220px;
+    max-width:80%;
+    border-radius:15px;
+    border:3px solid #00ff55;
+    box-shadow:0 0 30px #00ff55;
+    animation: aparecer .8s ease, loco 1s infinite alternate;
+}
+
+@keyframes aparecer{
+    from{
+        transform:scale(0);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+@keyframes loco{
+    from{
+        transform:rotate(-3deg);
+    }
+    to{
+        transform:rotate(3deg);
+    }
+}
+.centroFinal{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+}
+</style>
+
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+
+<h1> ACCEDIENDO </h1>
+
+<div id="terminal"></div>
+
+<div class="progressBox">
+<div class="progress" id="bar"></div>
+</div>
+
+<<div class="final" id="final">
+
+<div class="centroFinal">
+
+<img id="fotoFinal" src="sebas.jpeg">
+
+<div style="margin-top:20px">
+FUISTE HACKEADO POR FLORES
+<br><br>
+WASAAA
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+// efecto Matrix
+
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+canvas.height=window.innerHeight;
+canvas.width=window.innerWidth;
+
+const letras="01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%";
+const arr=letras.split("");
+
+const font=14;
+const columnas=canvas.width/font;
+
+const gotas=[];
+
+for(let i=0;i<columnas;i++){
+gotas[i]=1;
+}
+
+function draw(){
+
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#00ff55";
+ctx.font=font+"px monospace";
+
+for(let i=0;i<gotas.length;i++){
+
+const texto=arr[Math.floor(Math.random()*arr.length)];
+
+ctx.fillText(texto,i*font,gotas[i]*font);
+
+if(gotas[i]*font>canvas.height && Math.random()>0.975){
+gotas[i]=0;
+}
+
+gotas[i]++;
+}
+
+}
+
+setInterval(draw,35);
+
+
+// terminal falsa
+
+const mensajes=[
+
+"conectando a telefono...",
+"Detectado: dispositivo Android Whatsapp +51 919 063 564...",
+"IP encontrada: ********",
+"Buscando archivos...",
+"Escaneando galería...",
+"descargando spyware...",
+"⚠ Demasiado porno encontrado ⚠",
+"Accediendo a chats...",
+"Descargando fotos de galeria...",
+"Analizando...",
+"",
+"Nivel de exito: 100%",
+"",
+"Preparando resultado..."
+];
+
+const terminal=document.getElementById("terminal");
+
+let i=0;
+
+function escribir(){
+
+if(i<mensajes.length){
+
+terminal.innerHTML+=
+"> "+mensajes[i]+"<br>";
+
+terminal.scrollTop=
+terminal.scrollHeight;
+
+i++;
+
+setTimeout(
+escribir,
+800+Math.random()*600
+);
+
+}
+
+}
+
+escribir();
+
+
+// barra falsa
+
+let progreso=0;
+const bar=document.getElementById("bar");
+
+let cargar=setInterval(()=>{
+
+progreso++;
+
+bar.style.width=
+progreso+"%";
+
+if(progreso>=100){
+
+clearInterval(cargar);
+
+setTimeout(()=>{
+
+document.getElementById("final")
+.style.display="block";
+
+},1000);
+
+}
+
+},150);
+
+</script>
+
+</body>
+</html>
